@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-11-30T12:09:13Z",
+  "as_of": "2026-11-30T16:07:11Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -103,9 +103,9 @@
           "amount": 52780.07181767
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 310.5
+      "observed_days": 310.7
     },
     {
       "address": "0xa87597a0aad36554a1dec8a09cc4724d99e4d2f8",
@@ -303,9 +303,9 @@
           "amount": 0.01428498
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 675.5
+      "observed_days": 675.7
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -499,9 +499,9 @@
           "amount": 201057.71661565
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 559.4
+      "observed_days": 559.6
     },
     {
       "address": "0x021dcdeae23627d70ec710f793a0280d420d9c20",
@@ -651,9 +651,9 @@
           "amount": 99990.0
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 132.5
+      "observed_days": 132.7
     },
     {
       "address": "0x0792b96ab761071a9ff00913a41f2a599040e2ba",
@@ -751,21 +751,15 @@
       "claimed_total": 100000.0,
       "unreconciled_outflow": 0.0,
       "history_summary": {
-        "transactions": 926,
+        "transactions": 927,
         "first_activity_at": "2025-01-23T23:02:57Z",
-        "last_activity_at": "2026-11-29T16:00:26Z",
-        "received_vvv": 2688153.54302401,
+        "last_activity_at": "2026-11-30T16:00:22Z",
+        "received_vvv": 2691295.19925583,
         "sent_vvv": 2666160.49484663,
         "staked_vvv": 1739658.30615113,
         "other_staking_payments": 441273.77447091
       },
       "recent_activity": [
-        {
-          "at": "2026-11-21T16:00:24Z",
-          "tx": "0xda8d5996aa53f79f7bff16238622c4670382319a02b7f6956cbe2c9846562057",
-          "action": "Received VVV",
-          "amount": 3142.05623435
-        },
         {
           "at": "2026-11-22T16:00:22Z",
           "tx": "0x3060fcb1ae637cd73d63287751cf9209180bbc73c916bfbe56723cfa5b14f3f6",
@@ -831,11 +825,17 @@
           "tx": "0x6f2289b6676da751a342c0563477be78b5774e9bd45d4b8ecbdf258e833d5ec5",
           "action": "Received VVV",
           "amount": 3141.83805115
+        },
+        {
+          "at": "2026-11-30T16:00:22Z",
+          "tx": "0xb0ed84075d991fd6e24e6b41f9299ebfe1b2531abc5d7e460d6859fbd57dabd1",
+          "action": "Received VVV",
+          "amount": 3141.65623182
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 675.5
+      "observed_days": 675.7
     },
     {
       "address": "0x0d61c442113b5c89a6f4ba184d79608d5e2cb06e",
@@ -1021,9 +1021,9 @@
           "amount": 0.00185475
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 282.4
+      "observed_days": 282.6
     },
     {
       "address": "0x229fd4fc7ca05e61d626ea0d8fe2622ab01fcf6f",
@@ -1193,9 +1193,9 @@
           "amount": 0.01210604
         }
       ],
-      "history_as_of": "2026-11-30T12:09:13Z",
+      "history_as_of": "2026-11-30T16:07:11Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 671.5
+      "observed_days": 671.7
     }
   ]
 }
