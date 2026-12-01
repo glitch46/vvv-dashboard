@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-01T12:11:44Z",
+  "as_of": "2026-12-01T16:08:45Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -132,9 +132,9 @@
           "amount": 552780.97181767
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 311.5
+      "observed_days": 311.7
     },
     {
       "address": "0xa87597a0aad36554a1dec8a09cc4724d99e4d2f8",
@@ -332,9 +332,9 @@
           "amount": 0.01428498
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 676.5
+      "observed_days": 676.7
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -528,9 +528,9 @@
           "amount": 201057.71661565
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 560.4
+      "observed_days": 560.6
     },
     {
       "address": "0x021dcdeae23627d70ec710f793a0280d420d9c20",
@@ -680,14 +680,14 @@
           "amount": 99990.0
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 133.5
+      "observed_days": 133.7
     },
     {
       "address": "0x0792b96ab761071a9ff00913a41f2a599040e2ba",
-      "initiated_amount": 50000.0,
-      "initiation_count": 2,
+      "initiated_amount": 25000.0,
+      "initiation_count": 1,
       "history_start": "2025-01-23T23:02:57Z",
       "history_days": null,
       "status": "complete",
@@ -780,21 +780,15 @@
       "claimed_total": 100000.0,
       "unreconciled_outflow": 0.0,
       "history_summary": {
-        "transactions": 927,
+        "transactions": 928,
         "first_activity_at": "2025-01-23T23:02:57Z",
-        "last_activity_at": "2026-11-30T16:00:22Z",
-        "received_vvv": 2691295.19925583,
+        "last_activity_at": "2026-12-01T16:00:29Z",
+        "received_vvv": 2694437.21912631,
         "sent_vvv": 2666160.49484663,
         "staked_vvv": 1739658.30615113,
         "other_staking_payments": 441273.77447091
       },
       "recent_activity": [
-        {
-          "at": "2026-11-22T16:00:22Z",
-          "tx": "0x3060fcb1ae637cd73d63287751cf9209180bbc73c916bfbe56723cfa5b14f3f6",
-          "action": "Received VVV",
-          "amount": 3141.76532342
-        },
         {
           "at": "2026-11-23T06:40:37Z",
           "tx": "0x793528711dfa3440849320b5765eef319141be3ff55d3bad9e5c68b150508bf7",
@@ -860,11 +854,17 @@
           "tx": "0xb0ed84075d991fd6e24e6b41f9299ebfe1b2531abc5d7e460d6859fbd57dabd1",
           "action": "Received VVV",
           "amount": 3141.65623182
+        },
+        {
+          "at": "2026-12-01T16:00:29Z",
+          "tx": "0x57f51dfd7e4357b1172a13b8aa83151bc2843d54ab8605299e8d4f50c73e8dc6",
+          "action": "Received VVV",
+          "amount": 3142.01987048
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 676.5
+      "observed_days": 676.7
     },
     {
       "address": "0x0d61c442113b5c89a6f4ba184d79608d5e2cb06e",
@@ -1050,9 +1050,9 @@
           "amount": 0.00185475
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 283.5
+      "observed_days": 283.6
     },
     {
       "address": "0x229fd4fc7ca05e61d626ea0d8fe2622ab01fcf6f",
@@ -1222,9 +1222,9 @@
           "amount": 0.01717206
         }
       ],
-      "history_as_of": "2026-12-01T12:11:44Z",
+      "history_as_of": "2026-12-01T16:08:45Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 672.5
+      "observed_days": 672.7
     }
   ]
 }
