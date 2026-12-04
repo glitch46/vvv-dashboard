@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-04 16:20 UTC",
-  "latest_block": 66054292,
+  "as_of": "2026-12-04 20:19 UTC",
+  "latest_block": 66126084,
   "backfill_complete": true,
-  "unlocked_still_held": 458450.84,
-  "total_unlocked_alltime": 54141660.45,
-  "total_sold": 53683209.62,
+  "unlocked_still_held": 466342.44,
+  "total_unlocked_alltime": 54165716.36,
+  "total_sold": 53699373.92,
   "hold_bands_by_age_since_unlock": {
-    "<24h": 1848.64,
-    "1-7d": 17354.36,
-    "7-30d": 64898.09,
-    "30-90d": 177868.38,
-    ">90d": 196481.36
+    "<24h": 11682.44,
+    "1-7d": 16417.24,
+    "7-30d": 63547.53,
+    "30-90d": 178257.44,
+    ">90d": 196437.79
   },
   "avg_days_unlock_to_sale": 82.9
 }
