@@ -391,14 +391,14 @@
   },
   {
     "day": "2026-12-05",
-    "initiated_amount": 3383.2832781029524,
-    "initiated_users": 13,
-    "queue_amount": 109526.62632852656,
+    "initiated_amount": 3621.9559963963175,
+    "initiated_users": 20,
+    "queue_amount": 109765.29904681991,
     "unlock_amount": 3233.147676897784,
-    "vvv_price_usd": 21.522206012640165,
+    "vvv_price_usd": 22.390329923354425,
     "trade_volume_usd": null,
-    "staked_amount": 13336.171148314865,
-    "staked_users": 40,
+    "staked_amount": 15874.290790723704,
+    "staked_users": 63,
     "buy_volume_usd": null,
     "sell_volume_usd": null
   }
