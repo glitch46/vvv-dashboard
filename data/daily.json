@@ -395,10 +395,10 @@
     "initiated_users": 0,
     "queue_amount": 128373.97481269743,
     "unlock_amount": 3244.7010488480637,
-    "vvv_price_usd": 23.419259794246912,
+    "vvv_price_usd": 23.414736181493794,
     "trade_volume_usd": null,
-    "staked_amount": 0.03536076183590105,
-    "staked_users": 1,
+    "staked_amount": 205.02965058545078,
+    "staked_users": 29,
     "buy_volume_usd": null,
     "sell_volume_usd": null
   }
