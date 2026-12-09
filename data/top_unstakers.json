@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-09T08:09:59Z",
+  "as_of": "2026-12-09T12:10:06Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -132,9 +132,9 @@
           "amount": 552780.97181767
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 319.4
+      "observed_days": 319.5
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -322,9 +322,9 @@
           "amount": 201057.71661565
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 568.2
+      "observed_days": 568.4
     },
     {
       "address": "0x259cce222978ca749ebfb2cc9cb9ba06edd449b9",
@@ -478,9 +478,9 @@
           "amount": 0.01730555
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 174.4
+      "observed_days": 174.6
     },
     {
       "address": "0x0d61c442113b5c89a6f4ba184d79608d5e2cb06e",
@@ -666,9 +666,9 @@
           "amount": 0.00185475
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 291.3
+      "observed_days": 291.4
     },
     {
       "address": "0x229fd4fc7ca05e61d626ea0d8fe2622ab01fcf6f",
@@ -842,9 +842,9 @@
           "amount": 0.00999401
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 680.4
+      "observed_days": 680.5
     },
     {
       "address": "0x8dac92aaad999a6181488b8546bbfb540eddc9c3",
@@ -1162,9 +1162,9 @@
           "amount": 98.93420822
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 375.5
+      "observed_days": 375.7
     },
     {
       "address": "0x79c7bf2faaf63f00a98894d774457f15e03136c4",
@@ -1330,9 +1330,9 @@
           "amount": 17764.67031932
         }
       ],
-      "history_as_of": "2026-12-09T08:09:59Z",
+      "history_as_of": "2026-12-09T12:10:06Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 238.7
+      "observed_days": 238.8
     }
   ]
 }
