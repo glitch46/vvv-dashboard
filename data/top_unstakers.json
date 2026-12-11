@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-11T16:08:04Z",
+  "as_of": "2026-12-11T20:07:26Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -132,9 +132,9 @@
           "amount": 552780.97181767
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 321.7
+      "observed_days": 321.9
     },
     {
       "address": "0x4c6452f18d5967f1f7e9884bc5cdfc60452e015a",
@@ -309,9 +309,9 @@
           "amount": 519.32248093
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 205.5
+      "observed_days": 205.6
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -499,9 +499,181 @@
           "amount": 201057.71661565
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 570.6
+      "observed_days": 570.7
+    },
+    {
+      "address": "0x5ece3095b6b9fcd6e4566dfd440be4f7609baded",
+      "initiated_amount": 65000.0,
+      "initiation_count": 1,
+      "history_start": "2025-01-31T22:48:53Z",
+      "history_days": null,
+      "status": "complete",
+      "progress": 100,
+      "history_source": "alchemy+rpc-receipts",
+      "series": {
+        "sold": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          28000.0,
+          0.0
+        ],
+        "transferred": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "other_transfer": [
+          33547.09767832,
+          0.0,
+          0.0,
+          0.0,
+          97000.0,
+          0.0
+        ],
+        "restaked": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          104324.9976306,
+          0.0
+        ],
+        "held": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "claims": [
+        {
+          "claimed_at": "2025-10-06T21:49:59Z",
+          "tx": "0x965574818cd942025b54f50f0c9ae934897f1181669441f1c11a16a897c0a517",
+          "claimed": 232872.09530892,
+          "sold": 0.0,
+          "transferred": 0.0,
+          "other_transfer": 128547.09767832,
+          "restaked": 104324.9976306,
+          "held": 0.0
+        },
+        {
+          "claimed_at": "2026-09-26T06:04:45Z",
+          "tx": "0xe2f6207294f8c6263401880e405c0ea4e2dc1231e16f1834d696e8dcb859d8ab",
+          "claimed": 10000.0,
+          "sold": 8000.0,
+          "transferred": 0.0,
+          "other_transfer": 2000.0,
+          "restaked": 0.0,
+          "held": 0.0
+        },
+        {
+          "claimed_at": "2026-10-04T08:11:41Z",
+          "tx": "0xe80691ff7e13611147f1659e8017b47dc70bb065156e74bca758ce2df2df992e",
+          "claimed": 20000.0,
+          "sold": 20000.0,
+          "transferred": 0.0,
+          "other_transfer": 0.0,
+          "restaked": 0.0,
+          "held": 0.0
+        }
+      ],
+      "claim_count": 3,
+      "claimed_total": 262872.09530892,
+      "observed_days": 678.9,
+      "unreconciled_outflow": 0.0,
+      "history_summary": {
+        "transactions": 109,
+        "first_activity_at": "2025-01-31T22:48:53Z",
+        "last_activity_at": "2026-12-11T20:00:27Z",
+        "received_vvv": 597004.98417939,
+        "sent_vvv": 595494.27095196,
+        "staked_vvv": 398145.5477695,
+        "other_staking_payments": 86014.5284498
+      },
+      "recent_activity": [
+        {
+          "at": "2026-09-19T06:02:57Z",
+          "tx": "0xd63b24f87edf590aabe3b05b2ee296fc0bd9f960b7e56c62edbd333b305cfcf5",
+          "action": "Other staking payment",
+          "amount": 246.59951625
+        },
+        {
+          "at": "2026-09-19T06:25:29Z",
+          "tx": "0x91a215355a171dac0279afbb97308ade1ebe834524a95bc4564aee835e217823",
+          "action": "Transferred VVV",
+          "amount": 453.91714622
+        },
+        {
+          "at": "2026-09-26T06:04:45Z",
+          "tx": "0xe2f6207294f8c6263401880e405c0ea4e2dc1231e16f1834d696e8dcb859d8ab",
+          "action": "Verified unstake claim",
+          "amount": 10000.0
+        },
+        {
+          "at": "2026-09-26T06:05:27Z",
+          "tx": "0x31b8386c319d54aaf61a29aa47f74bb65b98cec50d8b66bdcc838455ee41e7bc",
+          "action": "Other staking payment",
+          "amount": 220.16877543
+        },
+        {
+          "at": "2026-10-04T08:11:41Z",
+          "tx": "0xe80691ff7e13611147f1659e8017b47dc70bb065156e74bca758ce2df2df992e",
+          "action": "Verified unstake claim",
+          "amount": 20000.0
+        },
+        {
+          "at": "2026-10-04T08:13:51Z",
+          "tx": "0x7cb5a757b7c760edd44395c2ebc876aaa0c5ff42fe4f1f64eba64728a6f4b91e",
+          "action": "Other staking payment",
+          "amount": 208.46464048
+        },
+        {
+          "at": "2026-10-05T01:33:49Z",
+          "tx": "0xccb6782eee2489bbdf1cabc898f559afee53a70d503a6d7955c7579b5c1280bd",
+          "action": "Transferred VVV",
+          "amount": 2000.0
+        },
+        {
+          "at": "2026-10-08T12:18:11Z",
+          "tx": "0xb96a752aefa8b961bafc60c1b4f6d5412dfd58bae098d22c9810efc3ded090b5",
+          "action": "Received VVV",
+          "amount": 2525.40562435
+        },
+        {
+          "at": "2026-12-11T05:33:43Z",
+          "tx": "0xaef1779fa0d4b6a56f847b1132d487f4742929f4d05f046c65160439ad933ae6",
+          "action": "Verified swap",
+          "amount": 15000.0
+        },
+        {
+          "at": "2026-12-11T05:35:21Z",
+          "tx": "0x342f6e1c16b6d664c370d19982f67f320123922e59a8cb583f05056c11051437",
+          "action": "Verified swap",
+          "amount": 15954.03904025
+        },
+        {
+          "at": "2026-12-11T19:48:37Z",
+          "tx": "0xd0fb1de51cb446e019d3f7df3a7bd5e8fb498135716bb003fba3c8677347ae14",
+          "action": "Other staking payment",
+          "amount": 1510.52599989
+        },
+        {
+          "at": "2026-12-11T20:00:27Z",
+          "tx": "0x45e152a5a5945740db07aefa0b43697301d32f154920fb31eebc2cc5cc92e5a5",
+          "action": "Other staking payment",
+          "amount": 0.18722754
+        }
+      ],
+      "history_as_of": "2026-12-11T20:07:26Z"
     },
     {
       "address": "0x35e456334f461f194f70c71cec942e37cb80aee2",
@@ -661,9 +833,9 @@
           "amount": 0.00235123
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 325.1
+      "observed_days": 325.3
     },
     {
       "address": "0x3a8a1f045cd4f7246c6b3a78861269cc6065433a",
@@ -855,9 +1027,9 @@
           "amount": 27.96681134
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 682.8
+      "observed_days": 682.9
     },
     {
       "address": "0x259cce222978ca749ebfb2cc9cb9ba06edd449b9",
@@ -1003,207 +1175,9 @@
           "amount": 2000.87197148
         }
       ],
-      "history_as_of": "2026-12-11T16:08:04Z",
+      "history_as_of": "2026-12-11T20:07:26Z",
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 176.7
-    },
-    {
-      "address": "0x0d61c442113b5c89a6f4ba184d79608d5e2cb06e",
-      "initiated_amount": 24427.61943115,
-      "initiation_count": 1,
-      "history_start": "2026-02-21T01:22:43Z",
-      "history_days": null,
-      "status": "complete",
-      "progress": 100,
-      "series": {
-        "sold": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "transferred": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "other_transfer": [
-          24427.61943115,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "restaked": [
-          16514.71855762,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "held": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      },
-      "claims": [
-        {
-          "claimed_at": "2026-04-15T21:49:57Z",
-          "tx": "0x18abacb444507dac0904e88f834db259e2d305ded43534500b45e0ede0676230",
-          "claimed": 16514.71855762,
-          "sold": 0.0,
-          "transferred": 0.0,
-          "other_transfer": 0.0,
-          "restaked": 16514.71855762,
-          "held": 0.0
-        },
-        {
-          "claimed_at": "2026-12-11T06:15:40Z",
-          "tx": "0xeeca3cae4de029b586361eccc2276cf590de7dbc2e63b25eee72435694e80ec1",
-          "claimed": 24427.61943115,
-          "sold": 0.0,
-          "transferred": 0.0,
-          "other_transfer": 24427.61943115,
-          "restaked": 0.0,
-          "held": 0.0
-        }
-      ],
-      "claim_count": 2,
-      "claimed_total": 40942.33798877,
-      "unreconciled_outflow": 0.0,
-      "history_summary": {
-        "transactions": 32,
-        "first_activity_at": "2026-02-21T01:22:43Z",
-        "last_activity_at": "2026-12-11T06:19:58Z",
-        "received_vvv": 65369.9665344,
-        "sent_vvv": 65369.9665344,
-        "staked_vvv": 40942.33798877,
-        "other_staking_payments": 1912.98830655
-      },
-      "recent_activity": [
-        {
-          "at": "2026-04-15T21:50:33Z",
-          "tx": "0x8831a8ae4c6baf9975eaa81e2b08982f5c3287aa950929f176b6c9de94f427bd",
-          "action": "Staked VVV",
-          "amount": 17057.25473683
-        },
-        {
-          "at": "2026-04-15T21:50:33Z",
-          "tx": "0x8831a8ae4c6baf9975eaa81e2b08982f5c3287aa950929f176b6c9de94f427bd",
-          "action": "Other staking payment",
-          "amount": 15.34521764
-        },
-        {
-          "at": "2026-04-15T21:51:25Z",
-          "tx": "0x1e1b83727464fb6f574ca4d3dc830535251e7c87d19ac30e9943c013482983e1",
-          "action": "Other staking payment",
-          "amount": 0.00690332
-        },
-        {
-          "at": "2026-05-20T20:37:31Z",
-          "tx": "0x9387a9bd686f9cb4971265ad067133d6dc8baa0b40d30214c86a88ef7887a925",
-          "action": "Staked VVV",
-          "amount": 301.06843608
-        },
-        {
-          "at": "2026-05-20T20:37:31Z",
-          "tx": "0x9387a9bd686f9cb4971265ad067133d6dc8baa0b40d30214c86a88ef7887a925",
-          "action": "Other staking payment",
-          "amount": 301.06843608
-        },
-        {
-          "at": "2026-06-05T10:01:25Z",
-          "tx": "0x92e84d23541f96c19d1cc9c0e7ec6f8bd299ada90a3973dbce3a54a05375ee67",
-          "action": "Other staking payment",
-          "amount": 117.84223376
-        },
-        {
-          "at": "2026-06-05T10:02:43Z",
-          "tx": "0x2924f250ffb81109db69c5f96fb2917718070574d3802cd68fd64853e59ea93e",
-          "action": "Staked VVV",
-          "amount": 133.19435473
-        },
-        {
-          "at": "2026-06-05T10:02:43Z",
-          "tx": "0x2924f250ffb81109db69c5f96fb2917718070574d3802cd68fd64853e59ea93e",
-          "action": "Other staking payment",
-          "amount": 0.00725972
-        },
-        {
-          "at": "2026-08-31T06:22:57Z",
-          "tx": "0x9e1eda55fe462bdfc20d3fa86b1abab9488e3f56fd784a5611c3ab55c1f17212",
-          "action": "Staked VVV",
-          "amount": 562.90560211
-        },
-        {
-          "at": "2026-08-31T06:22:57Z",
-          "tx": "0x9e1eda55fe462bdfc20d3fa86b1abab9488e3f56fd784a5611c3ab55c1f17212",
-          "action": "Other staking payment",
-          "amount": 562.90560211
-        },
-        {
-          "at": "2026-09-10T21:27:21Z",
-          "tx": "0x1724a34d8986bf3eaa3c2d4649eeb75acde8eb9bc9a2053eb1494abd47729792",
-          "action": "Staked VVV",
-          "amount": 52.35893509
-        },
-        {
-          "at": "2026-09-10T21:27:21Z",
-          "tx": "0x1724a34d8986bf3eaa3c2d4649eeb75acde8eb9bc9a2053eb1494abd47729792",
-          "action": "Other staking payment",
-          "amount": 52.35893509
-        },
-        {
-          "at": "2026-11-25T22:21:51Z",
-          "tx": "0x8a9d2d77f99e6144f4e1a9beda4da6d10985e6c3eb66f5995723f7f68d65c9de",
-          "action": "Staked VVV",
-          "amount": 320.83736631
-        },
-        {
-          "at": "2026-11-25T22:21:51Z",
-          "tx": "0x8a9d2d77f99e6144f4e1a9beda4da6d10985e6c3eb66f5995723f7f68d65c9de",
-          "action": "Other staking payment",
-          "amount": 320.83736631
-        },
-        {
-          "at": "2026-11-25T22:22:30Z",
-          "tx": "0x9f2ef1301d8b7726c1a91ca01556aa8df411b573371cb51a758407c90aa9682a",
-          "action": "Other staking payment",
-          "amount": 0.00185475
-        },
-        {
-          "at": "2026-12-11T06:15:40Z",
-          "tx": "0xeeca3cae4de029b586361eccc2276cf590de7dbc2e63b25eee72435694e80ec1",
-          "action": "Verified unstake claim",
-          "amount": 24427.61943115
-        },
-        {
-          "at": "2026-12-11T06:17:20Z",
-          "tx": "0x9beb726303b57b5d6bdc39239679f9f8b8b872db701b4042cbfd98714b717d17",
-          "action": "Transferred VVV",
-          "amount": 12000.0
-        },
-        {
-          "at": "2026-12-11T06:19:58Z",
-          "tx": "0x9eab93b2be91f059f3c96783a409d724192164aa7807e8565dbd398feae11d28",
-          "action": "Transferred VVV",
-          "amount": 12427.62854562
-        }
-      ],
-      "history_as_of": "2026-12-11T16:08:04Z",
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 293.6
+      "observed_days": 176.9
     }
   ]
 }
