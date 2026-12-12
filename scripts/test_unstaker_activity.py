@@ -222,6 +222,10 @@ class PublicationTests(unittest.TestCase):
         now = 100 * activity.DAY
         def call(method, params):
             if method == 'eth_call':
+                if params[0]['data'].startswith('0x16934fc4'):
+                    return abi(0, now + 5 * activity.DAY, 500 * activity.UNIT)
+                if params[0]['to'] == activity.STAKING:
+                    return hex(0)
                 return hex(0 if params[-1] == hex(99) else 80 * activity.UNIT)
             return {'eth_chainId': hex(8453), 'eth_blockNumber': hex(1064)}[method]
         rpc.call.side_effect = call
@@ -233,7 +237,7 @@ class PublicationTests(unittest.TestCase):
                 'topics': [activity.INITIATED, activity.topic_address(WALLET)], 'data': abi(500 * activity.UNIT)}
         rpc.logs.side_effect = lambda address, topics, start, end: ([rank] if address == activity.STAKING else
             [claim] if topics[1] is None else [moved])
-        rpc.receipt.side_effect = lambda tx: [claim] if tx == '0xclaim' else [moved]
+        rpc.receipt.side_effect = lambda tx: [claim] if tx == '0xclaim' else [rank] if tx == '0xinit' else [moved]
         rpc.transaction.return_value = {'from': WALLET, 'to': activity.STAKING, 'input': '0x0ea94341'}
         rpc.is_contract.return_value = False
         return rpc
@@ -260,6 +264,9 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(wallet['series']['transferred'][1], 20)
         self.assertEqual(wallet['series']['held'][-1], 80)
         self.assertEqual(sum(wallet['series']['sold']), 0)
+        self.assertEqual(wallet['staking_position']['pending_unstake_vvv'], 500)
+        self.assertEqual(wallet['staking_position']['cooldown_state'], 'cooling_down')
+        self.assertTrue(any(row['action'] == 'Unstake initiated' for row in wallet['recent_activity']))
 
     def test_lifetime_snapshot_starts_before_token_deployment(self):
         memory = {}
@@ -313,6 +320,67 @@ class PublicationTests(unittest.TestCase):
             self.run_main(rpc, memory)
         self.assertEqual(memory['top_unstakers.json']['wallets'][0]['status'], 'stale')
         self.assertEqual(memory['top_unstakers.json']['wallets'][0]['series'], verified)
+
+
+class CurrentPositionTests(unittest.TestCase):
+    def test_december_17_cooldown_is_separate_from_liquid_and_active_stake(self):
+        import datetime as dt
+        unlock = int(dt.datetime(2026, 12, 17, 6, 10, 9, tzinfo=dt.timezone.utc).timestamp())
+        now = unlock - 5 * activity.DAY
+        pending = 303309926543065636076227
+        liquid = 519322480925412436071
+        rpc = Mock()
+        rpc.call.side_effect = [abi(0, unlock, pending), abi(liquid), abi(0)]
+        position = activity.staking_position(rpc, WALLET, 12345, now)
+        self.assertEqual(position['claimable_at'], '2026-12-17T06:10:09Z')
+        self.assertEqual(position['pending_unstake_vvv'], round(pending / activity.UNIT, 8))
+        self.assertEqual(position['staked_svvv'], 0)
+        self.assertEqual(position['liquid_vvv'], round(liquid / activity.UNIT, 8))
+        self.assertEqual(position['cooldown_state'], 'cooling_down')
+        self.assertTrue(all(call.args[1][-1] == hex(12345) for call in rpc.call.call_args_list))
+
+    def test_cooldown_expiry_does_not_zero_unclaimed_balance(self):
+        rpc = Mock()
+        rpc.call.side_effect = [abi(0, 1000, 500 * activity.UNIT), abi(0), abi(0)]
+        position = activity.staking_position(rpc, WALLET, 20, 1000)
+        self.assertEqual(position['cooldown_state'], 'claimable')
+        self.assertEqual(position['pending_unstake_vvv'], 500)
+
+    def test_claimed_position_has_no_pending_unlock_despite_old_timestamp(self):
+        rpc = Mock()
+        rpc.call.side_effect = [abi(0, 1000, 0), abi(500 * activity.UNIT), abi(0)]
+        position = activity.staking_position(rpc, WALLET, 20, 2000)
+        self.assertEqual(position['cooldown_state'], 'no_pending_unstake')
+        self.assertIsNone(position['claimable_at'])
+
+    def test_bad_position_response_is_not_published_as_zero(self):
+        rpc = Mock()
+        rpc.call.return_value = '0x'
+        with self.assertRaisesRegex(RuntimeError, 'layout'):
+            activity.staking_position(rpc, WALLET, 20, 1000)
+
+    def test_initiation_requires_matching_receipt(self):
+        log = {'block': 12, 'index': 3, 'tx': '0xinit', 'address': activity.STAKING,
+               'topics': [activity.INITIATED, activity.topic_address(WALLET)],
+               'data': abi(303310 * activity.UNIT)}
+        rpc = Mock()
+        rpc.receipt.return_value = [{**log, 'data': abi(1)}]
+        with self.assertRaisesRegex(RuntimeError, 'receipt'):
+            activity.initiation_history(rpc, WALLET, [log])
+
+    def test_funding_excludes_rewards_self_transfers_and_other_tokens(self):
+        logs = [transfer(OTHER, WALLET, 100, tx='0xfund1'),
+                transfer(OTHER, WALLET, 50, tx='0xfund2', index=2),
+                transfer(activity.STAKING, WALLET, 1000, tx='0xreward'),
+                transfer(WALLET, WALLET, 10000, tx='0xself'),
+                transfer(POOL, WALLET, 100000, token=QUOTE)]
+        label = {'label': 'Public market-maker label', 'source': 'https://etherscan.io/address/' + OTHER}
+        sources = activity.funding_sources(WALLET, logs, {'1': 1000}, {OTHER: label})
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]['received_vvv'], 150)
+        self.assertEqual(sources[0]['transactions'], 2)
+        self.assertEqual(sources[0]['public_label'], label)
+        self.assertNotIn('owner', sources[0])
 
 
 class IndexedHistoryTests(unittest.TestCase):

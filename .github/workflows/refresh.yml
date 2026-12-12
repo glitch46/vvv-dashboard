@@ -27,6 +27,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Verify wallet accounting and UTC forecasts
+        run: |
+          python -m unittest discover -s scripts -p "test_unstaker_activity.py" -v
+          python -m unittest discover -s scripts -p "test_refresh_dates.py" -v
+          node --test scripts/test_unstaker_activity_ui.js scripts/test_dashboard_dates.js
       - name: Fetch data from APIs
         env:
           DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}

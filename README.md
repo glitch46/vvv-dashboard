@@ -22,7 +22,12 @@ Replays VVV `Transfer` logs via the Venice Crypto RPC (archive-backed) to comput
 User-held VVV is further split by the age of the current holding (FIFO per address, folded past the max-age bucket), with an average hold time as reference. Excludes staked, burned, and locked/treasury supply. The backfill is resumable and time-boxed per run (`VVV_TIME_BUDGET_SECONDS`).
 
 ## Unlocked-VVV sell pressure (`scripts/unlock_flow.py`)
-Replays the same VVV `Transfer` logs and maintains a per-wallet FIFO of "unlocked VVV" — deposits where the sender is the sVVV staking contract (i.e. `finalizeUnstake` released them). Any outgoing transfer consumes from that FIFO oldest-first, so the remainder is unlocked VVV still sitting in user wallets. Output buckets it by time since unlock (`<24h`, `1-7d`, `7-30d`, `30-90d`, `>90d`) as a sell-pressure signal, plus the average days from unlock to first sale as a reference.
+Replays VVV `Transfer` logs and maintains a per-wallet FIFO of **staking-contract
+releases**, including rewards as well as unstake claims. Any outgoing transfer
+consumes that FIFO oldest-first. The dashboard labels these legacy series as
+transfer proxies, not verified unstake claims or sales. Pending cooldown balances
+remain in staking custody and are excluded until a payment actually occurs.
+Use Largest Unstakers Activity for strict receipt-verified claim/swap evidence.
 
 ## Refresh
 GitHub Actions runs every 4 hours and overwrites the JSON files.
@@ -86,8 +91,36 @@ they start so a preceding backfill's progress is not lost.
 - `VVV_ACTIVITY_BUDGET_SECONDS` controls the per-run time budget;
   `VVV_ACTIVITY_LOG_CHUNK` is capped at 40,000 blocks to avoid oversized queries.
 
+The wallet panel also publishes a **block-pinned current staking position**:
+liquid VVV, active sVVV, pending unstake VVV, exact contract `cooldownEnd`, and
+whether a pending claim is already eligible. Cooldown expiry is never treated
+as an automatic claim or sale. Receipt-matched initiation transactions appear
+separately from historical claims, including while lifetime history is indexing.
+The initial selection highlights the largest active cooldown among the seven
+ranked wallets, rather than always showing an already-claimed historical leader.
+Buttons show their current pending status. The panel polls published snapshots
+every five minutes; on-chain indexing still runs every four hours.
+
+Verified-history funding sources show amounts and transaction counts, excluding
+self transfers, minting and staking payments. `data/wallet_labels.json` supplies
+dated, sourced public counterparty labels. A funding connection is not proof of
+the recipient's owner, employment, market-making role, intent or sale plans.
+
+Forecasts use UTC day arithmetic and UTC display labels, avoiding the former
+one-day offset in American time zones. Missing initiation dates remain unknown,
+not zero, and the extended chart does not duplicate the current historical day.
+Core refreshes also use explicit UTC boundaries on non-UTC hosts, refuse missing
+boundaries, and reconcile seven full days without overwriting older history
+with a partial day from the log-query buffer.
+`data/refresh_status.json` records the core snapshot's block/time. An open page
+checks for a newer core snapshot every five minutes and offers a reload button.
+The seven-day queue is explicitly a rolling initiation proxy, not all currently
+unclaimed VVV. The legacy `data/supply.json` reference fallback is not read by the
+current dashboard and must not be mistaken for the live wallet position.
+
 Run the isolated evidence/accounting tests with:
 `python -m unittest discover -s scripts -p "test_unstaker_activity.py" -v`.
+UI/date regression tests: `node --test scripts/test_unstaker_activity_ui.js scripts/test_dashboard_dates.js`.
 
 ## Primary-position Telegram investigations
 

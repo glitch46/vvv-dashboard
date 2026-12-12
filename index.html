@@ -185,6 +185,11 @@
     .sell-datestrip-label { color: var(--muted); font-size: 12px; margin-top: 8px; font-weight: 500; }
     .unstaker-status { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 8px 0 14px; }
     .unstaker-status a, .unstaker-history a { color: var(--accent); overflow-wrap: anywhere; }
+    .position-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+    .position-grid > div { border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+    .position-grid small { display: block; color: var(--muted); margin-bottom: 6px; }
+    .position-grid strong { font-size: 20px; color: var(--text-warm); font-weight: 400; }
+    .data-refresh { color: var(--accent); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; margin-top: 8px; cursor: pointer; font: inherit; }
     .unstaker-wallets { display: grid; grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); gap: 8px; margin-top: 16px; }
     .unstaker-wallets button { min-width: 0; font-family: inherit; background: rgba(12,12,12,0.35); color: var(--text-warm); }
     .unstaker-wallets button small { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); font-weight: 400; }
@@ -269,6 +274,7 @@
     </h1>
     <div class="hero-subtitle">Unstaking / Staking Analytics</div>
     <div class="data-asof" id="dataAsOf"></div>
+    <button class="data-refresh" id="refreshDashboard" type="button" hidden>New data available — refresh dashboard</button>
 
     <div class="grid kpis" id="kpis"></div>
     <div class="legend-hint">Click on a legend item to show/hide</div>
@@ -281,14 +287,15 @@
       <div class="panel" id="forecastPanel">
         <div class="forecast-header">
           <span class="forecast-title">Upcoming Unlocks (Next 7 Days)</span>
-          <span style="color: var(--muted); font-size: 12px;">Tokens becoming freely tradable</span>
+          <span style="color: var(--muted); font-size: 12px;">Claim eligibility by UTC date</span>
         </div>
         <ul class="forecast-list" id="forecastList"></ul>
       </div>
     </div>
 
     <div class="panel chart-wrap" id="sellSourceWrap" style="margin-top:24px;">
-      <div class="chart-title">Where Sell Pressure Comes From</div>
+      <div class="chart-title">Staking Releases — Outflow Proxy</div>
+      <p class="unstaker-status">This transfer-based view includes staking rewards and unstake claims. Outgoing transfers are not necessarily sales; pending cooldown balances are excluded. Use Largest Unstakers Activity for receipt-verified claims and swaps.</p>
       <div class="sell-chart-box">
         <canvas id="sellSourceChart"></canvas>
       </div>
@@ -299,7 +306,10 @@
     <div class="panel chart-wrap" id="topUnstakersWrap" style="margin-top:24px;">
       <div class="chart-title">Largest Unstakers Activity</div>
       <div class="unstaker-status" id="unstakerStatus" role="status" aria-live="polite">Loading the largest unstakers…</div>
+      <div class="unstaker-status" id="unstakerPosition"></div>
+      <div class="unstaker-history" id="unstakerInitiations"></div>
       <div class="unstaker-status" id="unstakerContext"></div>
+      <div class="unstaker-status" id="unstakerFunding"></div>
       <div class="sell-chart-box" id="unstakerChartBox">
         <div class="unstaker-placeholder" id="unstakerEmpty">Verified wallet history will appear here after indexing.</div>
         <canvas id="topUnstakersChart" hidden role="img" aria-label="Post-claim VVV activity by elapsed time for the selected wallet"></canvas>
@@ -313,6 +323,7 @@
       <details class="unstaker-method">
         <summary>How this activity is measured</summary>
         <p>Wallets are ranked dynamically by VVV unstake initiations over the rolling last <span id="unstakerRankingDays">30</span> days. The chart follows verified claims across all available VVV history for the selected wallet. Each wallet shows its verified coverage; earlier coverage is retained while older history is being retrieved. Timing starts when VVV is actually claimed after cooldown, not when unstaking is initiated.</p>
+        <p>The initial selection highlights the largest currently pending cooldown among these wallets. Current balances and exact claimable times come from block-pinned staking-contract reads, separately from the historical claim chart. The panel checks for refreshed snapshots every five minutes; the data pipeline runs every four hours. Funding counterparties and public explorer labels are not proof of wallet ownership.</p>
         <p>Stacked bars distinguish verified swaps, transfers to other wallets, other contract transfers, re-staking, and the balance still held. A transfer or exchange deposit is not proof of a sale. Swap verification requires a supported pool Swap event, a traced VVV input and a non-VVV token output to the wallet in the same transaction. Unsupported swaps remain unverified transfers.</p>
         <p>VVV is fungible: claim attribution uses FIFO across the wallet’s full VVV balance, including unrelated deposits and its opening balance. “Still holding” means still in the original wallet; funds are not followed after a transfer. Staking reward payments without a verified unstake claim are excluded. Recent claims have had less time to be sold. Wallet links do not establish team or investor ownership.</p>
         <div class="unstaker-history" id="unstakerHistory"></div>
@@ -322,15 +333,16 @@
     <div class="grid charts holder-grid" style="margin-top:24px;">
       <div class="panel chart-wrap"><div class="chart-title">Where Circulating VVV Is Held</div><canvas id="holderDoughnutChart"></canvas></div>
       <div class="panel chart-wrap"><div class="chart-title">How Long User-Held VVV Has Been Held</div><canvas id="holdAgeChart"></canvas></div>
-      <div class="panel chart-wrap"><div class="chart-title">Unlocked VVV in Wallets — Sell Pressure</div><canvas id="circulationChart"></canvas></div>
+      <div class="panel chart-wrap"><div class="chart-title">Staking Releases Still in Wallets</div><p class="unstaker-status">A transfer proxy including rewards, not a count of pending cooldown tokens.</p><canvas id="circulationChart"></canvas></div>
     </div>
     <div class="panel" id="howToRead" style="margin-top:24px;">
       <strong>How to read this:</strong><br>
       • <strong>Staked</strong> = when a user deposits VVV into sVVV (tokens become locked)<br>
       • <strong>Initiated</strong> = when a user called <code>initiateUnstake</code> (cooldown starts)<br>
-      • <strong>Unlock</strong> = 7 days after initiation (cooldown ends, tokens become transferable)<br>
-      • <strong>Queue</strong> = total sVVV currently in cooldown (sum of last 7 days of initiations)<br><br>
-      The unlock chart shows when tokens become freely sellable — spikes indicate potential sell pressure.
+      • <strong>Unlock forecast</strong> = 7 days after initiation, shown by UTC date; the wallet must still claim before VVV reaches its wallet<br>
+      • <strong>Queue (7d)</strong> = a rolling initiation proxy, not a live total of all unclaimed unstake balances<br><br>
+      The net-flow chart models stake deposits minus scheduled cooldown expiries; it is not a verified net-sale total.<br>
+      The unlock chart shows potential claim eligibility, not verified sales. The selected wallet’s exact cooldown and claim state are shown separately above. Tokens in cooldown remain in staking-contract custody until claimed.
     </div>
 
     <div class="footer">
@@ -340,6 +352,7 @@
     </div>
   </div>
 
+  <script src="scripts/dashboard_dates.js?v=1"></script>
   <script>
     const bgVideo = document.getElementById('bgVideo');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -383,6 +396,7 @@
 
     async function loadJSON(path) {
       const res = await fetch(path, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
       return res.json();
     }
 
@@ -418,6 +432,23 @@
           dataAsOf.textContent = `Data through ${lastDataDay}` + (fresh ? '' : ' — may be stale');
           if (!fresh) dataAsOf.classList.add('warn');
         }
+        try {
+          const snapshot = await loadJSON('data/refresh_status.json');
+          if (snapshot.as_of) {
+            dataAsOf.textContent = `Core data snapshot: ${snapshot.as_of.replace('T', ' ').replace('Z', ' UTC')}`;
+            const late = Date.now() - Date.parse(snapshot.as_of) > 8 * 3600000;
+            dataAsOf.classList.toggle('warn', late);
+            if (late) dataAsOf.append(document.createTextNode(' — refresh overdue'));
+            const refreshButton = document.getElementById('refreshDashboard');
+            refreshButton.addEventListener('click', () => window.location.reload());
+            window.setInterval(async () => {
+              try {
+                const latest = await loadJSON('data/refresh_status.json');
+                if (latest.as_of && latest.as_of !== snapshot.as_of) refreshButton.hidden = false;
+              } catch (error) { console.warn('Dashboard freshness check unavailable', error); }
+            }, 5 * 60000);
+          }
+        } catch (error) { /* Older snapshots still show their actual last data day. */ }
       }
       const rawPrice = daily.map(d => d.vvv_price_usd === null || d.vvv_price_usd === undefined ? null : Number(d.vvv_price_usd));
       const price = [];
@@ -478,27 +509,16 @@
       // amount is null when the initiation data for that day hasn't been
       // recorded yet (stale/gapped data) so the UI can show "pending" instead
       // of a misleading $0.00.
-      const today = new Date();
-      const forecast = [];
-      for (let i = 0; i < 7; i++) {
-        const unlockDate = new Date(today);
-        unlockDate.setDate(today.getDate() + i);
-        const unlockDateStr = unlockDate.toISOString().slice(0, 10);
-        const initDate = new Date(unlockDate);
-        initDate.setDate(unlockDate.getDate() - 7);
-        const initDateStr = initDate.toISOString().slice(0, 10);
-        const initData = daily.find(d => d.day === initDateStr);
-        const amount = initData ? Number(initData.initiated_amount || 0) : null;
-        forecast.push({ date: unlockDateStr, amount: amount });
-      }
+      const forecast = VVVDates.unlockForecast(daily);
 
       // Extend unlock chart to show 7 days forward
-      const futureLabels = forecast.map(f => f.date);
+      const chartForecast = VVVDates.futureChartPoints(labels, forecast);
+      const futureLabels = chartForecast.map(f => f.date);
       const extendedLabels = labels.concat(futureLabels);
-      const extendedUnlocks = unlocks.concat(forecast.map(f => (f.amount === null ? 0 : f.amount)));
+      const extendedUnlocks = unlocks.concat(chartForecast.map(f => f.amount));
       const extendedAvgUnlock = extendedLabels.map(() => avgUnlock);
       const lastPrice = price.length ? price[price.length - 1] : null;
-      const extendedPrice = price.concat(forecast.map(() => null));
+      const extendedPrice = price.concat(chartForecast.map(() => null));
 
       if (extendedPrice.every(p => p === null || p === undefined)) {
         try {
@@ -520,7 +540,7 @@
       new Chart(document.getElementById('initUnlockChart'), {
         type: 'line',
         data: { labels: extendedLabels, datasets: [
-          { label: 'Unlocks (Tokens Become Transferable)', data: extendedUnlocks, borderColor: '#F5A623', backgroundColor: 'rgba(245,166,35,0.12)', fill: true, tension: 0.3, yAxisID: 'y', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#F5A623' },
+          { label: 'Cooldown Expiries (Claim Eligibility, UTC)', data: extendedUnlocks, borderColor: '#F5A623', backgroundColor: 'rgba(245,166,35,0.12)', fill: true, tension: 0.3, yAxisID: 'y', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#F5A623' },
           { label: 'Avg Daily Unlocks (30d)', data: extendedAvgUnlock, borderColor: '#7A7A72', borderDash: [6,6], pointRadius: 0, tension: 0, yAxisID: 'y', borderWidth: 1.5 },
           { label: 'VVV Price (USD)', data: extendedPrice, borderColor: '#E8853D', backgroundColor: 'rgba(232,133,61,0.08)', fill: false, tension: 0.3, yAxisID: 'y1', borderWidth: 2, pointRadius: 2, pointBackgroundColor: '#E8853D', spanGaps: true }
         ]},
@@ -554,7 +574,7 @@
           datasets: [
             {
               type: 'bar',
-              label: 'Daily Net Flow',
+              label: 'Stake Deposits Minus Scheduled Expiries',
               data: netFlows,
               backgroundColor: netFlows.map(value => value >= 0 ? 'rgba(76,175,125,0.72)' : 'rgba(207,102,121,0.72)'),
               borderColor: netFlows.map(value => value >= 0 ? '#4CAF7D' : '#CF6679'),
@@ -597,7 +617,7 @@
             y: {
               ticks: { color: axisColor, callback: (value) => fmt(value) },
               grid: { color: (context) => context.tick.value === 0 ? 'rgba(255,255,255,0.24)' : gridColor },
-              title: { display: true, text: 'Net VVV Flow', color: axisColor }
+              title: { display: true, text: 'Modeled VVV Flow', color: axisColor }
             }
           }
         }
@@ -658,8 +678,7 @@
         
         const dateEl = document.createElement('span');
         dateEl.className = 'forecast-date';
-        const dateObj = new Date(item.date);
-        const dateFmt = dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const dateFmt = VVVDates.forecastDateLabel(item.date) + ' UTC';
         dateEl.textContent = idx === 0 ? `Today — ${dateFmt}` : dateFmt;
         
         const amountEl = document.createElement('span');
@@ -776,7 +795,7 @@
         if (unlockH && unlockH.backfill_complete !== false && unlockH.hold_bands_by_age_since_unlock) {
           const ub = unlockH.hold_bands_by_age_since_unlock || {};
           const ubOrder = ['<24h', '1-7d', '7-30d', '30-90d', '>90d'];
-          const ubLabels = ubOrder.map(b => `Unlocked ${b} ago`);
+          const ubLabels = ubOrder.map(b => `Received ${b} ago`);
           const ubData = ubOrder.map(b => Number(ub[b] || 0));
           const ubColors = ['#8A3B36', '#A65D2F', '#C29A5B', '#B8914A', '#5C6B3F'];
 
@@ -785,7 +804,7 @@
             data: {
               labels: ubLabels,
               datasets: [{
-                label: 'Unlocked VVV still held',
+                label: 'Staking-released VVV still held (transfer proxy)',
                 data: ubData,
                 backgroundColor: ubColors,
                 borderColor: 'rgba(10,10,10,0.6)',
@@ -800,7 +819,7 @@
                 legend: { display: false },
                 title: {
                   display: true,
-                  text: `Unlocked VVV Still in User Wallets: ${fmt(unlockH.unlocked_still_held)} total (avg ${unlockH.avg_days_unlock_to_sale ?? 0}d from unlock to sale)`,
+                  text: `Staking Releases Still Held: ${fmt(unlockH.unlocked_still_held)} VVV (includes rewards)`,
                   color: legendColor,
                   font: { size: 13, weight: 400 }
                 },
@@ -810,7 +829,7 @@
                     afterLabel: (ctx) => {
                       const total = (unlockH.unlocked_still_held || 0);
                       const pct = total ? ((ctx.parsed.y / total) * 100).toFixed(1) : '0.0';
-                      return ` ${pct}% of unlocked supply still held`;
+                      return ` ${pct}% of tracked staking releases still held`;
                     }
                   }
                 }
@@ -864,7 +883,7 @@
               if (ssChart) ssChart.destroy();
               ssChart = new Chart(ssCanvas, {
                 type: 'bar',
-                data: { labels: ssCohorts.map(c => `Unlocked ${c} ago`), datasets },
+                data: { labels: ssCohorts.map(c => `Received ${c} before outflow`), datasets },
                 options: {
                   responsive: true,
                   maintainAspectRatio: false,
@@ -872,7 +891,7 @@
                     legend: { labels: { color: legendColor, padding: 14 } },
                     title: {
                       display: true,
-                      text: `${activeDay} — Sold: ${fmt(total)} VVV (sold by time from unlock to sale)`,
+                      text: `${activeDay} — Outgoing: ${fmt(total)} VVV (transfer proxy, not verified sales)`,
                       color: legendColor,
                       font: { size: 13, weight: 400 }
                     },
@@ -927,6 +946,6 @@
 
     })();
   </script>
-  <script src="scripts/unstaker_activity.js?v=2"></script>
+  <script src="scripts/unstaker_activity.js?v=3"></script>
 </body>
 </html>

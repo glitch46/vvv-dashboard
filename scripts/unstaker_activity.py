@@ -441,6 +441,68 @@ def analyze_wallet(wallet, logs, opening, claim_amounts, sale_amounts, contracts
             'unreconciled_outflow': round(unexplained_out / UNIT, 8)}
 
 
+def staking_position(rpc, wallet, block, now):
+    """Read current custody/cooldown independently of post-claim FIFO history."""
+    address_word = topic_address(wallet)[2:]
+    values = words(rpc.call('eth_call', [
+        {'to': STAKING, 'data': '0x16934fc4' + address_word}, hex(block)]))
+    if len(values) != 3:
+        raise RuntimeError('Unexpected stakes(address) layout')
+    _, cooldown_end, pending = values
+    if pending and not cooldown_end:
+        raise RuntimeError('Pending unstake has no cooldown end')
+    balances = [number(rpc.call('eth_call', [
+        {'to': contract, 'data': '0x70a08231' + address_word}, hex(block)]))
+        for contract in (VVV, STAKING)]
+    return {'status': 'verified', 'as_of': utc(now), 'block': block,
+            'liquid_vvv': round(balances[0] / UNIT, 8),
+            'staked_svvv': round(balances[1] / UNIT, 8),
+            'pending_unstake_vvv': round(pending / UNIT, 8),
+            'claimable_at': utc(cooldown_end) if pending else None,
+            'cooldown_state': 'claimable' if pending and cooldown_end <= now
+                              else 'cooling_down' if pending else 'no_pending_unstake'}
+
+
+def initiation_history(rpc, wallet, ranked_logs):
+    rows = []
+    for log in sorted(ranked_logs, key=lambda item: (item['block'], item['index'])):
+        if log['topics'] != [INITIATED, topic_address(wallet)]:
+            continue
+        values = words(log['data'])
+        if len(values) != 1:
+            raise RuntimeError('Malformed initiation event')
+        receipt = rpc.receipt(log['tx'])
+        fields = ('block', 'index', 'tx', 'address', 'topics', 'data')
+        if not any(all(candidate.get(field) == log.get(field) for field in fields) for candidate in receipt):
+            raise RuntimeError('Initiation did not match its receipt')
+        rows.append({'at': utc(rpc.timestamp(log['block'])), 'tx': log['tx'],
+                     'amount': round(values[0] / UNIT, 8), 'action': 'Unstake initiated'})
+    return rows
+
+
+def funding_sources(wallet, logs, timestamps, labels=None):
+    sources = {}
+    for move in transfers(logs):
+        if (move['address'] != VVV or move['to'] != wallet or move['from'] in
+                (wallet, STAKING, '0x' + '0' * 40) or not move['amount']):
+            continue
+        source = sources.setdefault(move['from'], {'wei': 0, 'txs': set(),
+            'first': move['block'], 'last': move['block'], 'sample_tx': move['tx']})
+        source['wei'] += move['amount']
+        source['txs'].add(move['tx'])
+        source['first'] = min(source['first'], move['block'])
+        source['last'] = max(source['last'], move['block'])
+    rows = []
+    for address, source in sorted(sources.items(), key=lambda pair: (-pair[1]['wei'], pair[0]))[:5]:
+        row = {'address': address, 'received_vvv': round(source['wei'] / UNIT, 8),
+               'transactions': len(source['txs']), 'first_at': utc(timestamps[str(source['first'])]),
+               'last_at': utc(timestamps[str(source['last'])]), 'sample_tx': source['sample_tx']}
+        if address in (labels or {}):
+            row['public_label'] = labels[address]
+        rows.append(row)
+    return rows
+
+
 def wallet_context(wallet, logs, claims, sales, timestamps):
     """Useful history even when there have been no verified unstake claims.
 
@@ -486,6 +548,7 @@ def wallet_context(wallet, logs, claims, sales, timestamps):
             'last_activity_at': utc(timestamps[str(last['block'])]) if last else None,
             'received_vvv': round(incoming / UNIT, 8), 'sent_vvv': round(outgoing / UNIT, 8),
             'staked_vvv': round(staked / UNIT, 8),
+            'verified_sold_vvv': round(sum(sales.values()) / UNIT, 8),
             'other_staking_payments': round(max(0, staking_received - sum(claims.values())) / UNIT, 8)},
             'recent_activity': rows[-20:]}
 
@@ -675,13 +738,27 @@ def main():
         old = previous_wallets.get(item['address'], {})
         if previous.get('schema_version') == 2 and old.get('status') in ('complete', 'stale'):
             for field in ('series', 'claims', 'claim_count', 'claimed_total', 'unreconciled_outflow',
-                          'history_start', 'history_summary', 'recent_activity'):
+                          'history_start', 'history_summary', 'recent_activity', 'funding_sources'):
                 if field in old:
                     item[field] = old[field]
             item['history_as_of'] = old.get('history_as_of', previous['as_of'])
             item['history_days'] = old.get('history_days', previous.get('history_days', 90))
             item['status'] = 'stale'
     atomic_json(output_path, output)
+    # Publish current cooldowns even while a new wallet's lifetime claims index.
+    # Missing reads remain unavailable, never an invented zero balance.
+    for item in output['wallets']:
+        item['staking_position'] = {'status': 'unavailable'}
+        try:
+            item['initiations'] = initiation_history(rpc, item['address'], ranked_logs)
+            item['staking_position'] = staking_position(rpc, item['address'], latest, now)
+        except BudgetExpired:
+            raise
+        except Exception as exc:
+            print(f'Current position {item["address"]}: {exc}', flush=True)
+        finally:
+            atomic_json(output_path, output)
+            save()
     try:
         history_start = rpc.first_block(since, latest) if selected and since else 0
     finally:
@@ -739,7 +816,12 @@ def main():
                 {'to': VVV, 'data': '0x70a08231' + topic_address(address)[2:]}, hex(latest)]))
             if result.pop('balance_wei') != closing or result['unreconciled_outflow'] > 0:
                 raise RuntimeError('Transfer replay does not reconcile with the on-chain VVV balance')
-            item.update(result, **context, status='complete', progress=100, history_as_of=utc(now),
+            context['recent_activity'] = sorted(
+                context['recent_activity'] + item.get('initiations', []),
+                key=lambda row: (row['at'], row['tx'], row['action']))[-20:]
+            labels = load_json(DATA / 'wallet_labels.json', {}).get('addresses', {})
+            item.update(result, **context, funding_sources=funding_sources(address, logs, timestamps, labels),
+                        status='complete', progress=100, history_as_of=utc(now),
                         history_start=utc(observed_since), history_days=history_days)
         except BudgetExpired:
             raise

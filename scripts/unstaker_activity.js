@@ -10,6 +10,9 @@
   const transactionHistory = document.getElementById('unstakerWalletHistory');
   const transactionDetails = document.getElementById('unstakerWalletDetails');
   const rankingDaysLabel = document.getElementById('unstakerRankingDays');
+  const position = document.getElementById('unstakerPosition');
+  const initiations = document.getElementById('unstakerInitiations');
+  const funding = document.getElementById('unstakerFunding');
   const targetRankingDays = 30;
   const format = value => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
   const short = address => `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -75,7 +78,34 @@
       context.textContent = `VVV history: ${format(info.transactions)} transactions` +
         `${info.first_activity_at ? ' since ' + info.first_activity_at.slice(0, 10) : ''} · ` +
         `${format(info.staked_vvv)} VVV deposited into staking · ` +
-        `${format(info.other_staking_payments)} VVV in other staking payments. These are not assumed unstake claims or sales.`;
+        `${format(info.other_staking_payments)} VVV in other staking payments` +
+        `${Number.isFinite(info.verified_sold_vvv) ? ' · ' + format(info.verified_sold_vvv) + ' VVV in verified swaps across all wallet history' : ''}. ` +
+        'Historical swaps are separate from sales of claimed unstakes; staking payments are not assumed claims.';
+    }
+    if (funding) {
+      funding.replaceChildren();
+      const sources = (wallet.funding_sources || []).filter(source => addressPattern.test(source.address));
+      if (sources.length) {
+        const heading = document.createElement('p');
+        heading.textContent = 'Largest observed VVV funding sources (verified history; excludes staking payments):';
+        funding.appendChild(heading);
+        sources.slice(0, 3).forEach(source => {
+          const row = document.createElement('p');
+          row.appendChild(explorer('address', source.address, source.public_label?.label || short(source.address)));
+          row.append(document.createTextNode(` — ${format(source.received_vvv)} VVV in ${source.transactions} transaction(s). `));
+          const label = source.public_label;
+          if (label?.source && /^https:\/\/etherscan\.io\/address\/0x[0-9a-f]{40}$/i.test(label.source)) {
+            const evidence = document.createElement('a');
+            evidence.href = label.source; evidence.target = '_blank'; evidence.rel = 'noopener noreferrer';
+            evidence.textContent = `Public label source (${label.source_chain}; checked ${label.checked_on})`;
+            row.appendChild(evidence);
+          }
+          funding.appendChild(row);
+        });
+        const caveat = document.createElement('p');
+        caveat.textContent = 'Funding connections and public labels do not establish this wallet’s owner or intent.';
+        funding.appendChild(caveat);
+      }
     }
     const rows = wallet.recent_activity || [];
     if (!rows.length) return;
@@ -100,8 +130,55 @@
     transactionHistory.appendChild(table);
   }
 
-  function select(wallet) {
-    if (selected === wallet.address) return;
+  function showPosition(wallet) {
+    if (!position || !initiations) return;
+    position.replaceChildren();
+    initiations.replaceChildren();
+    const snapshot = wallet.staking_position;
+    if (snapshot?.status !== 'verified') {
+      position.textContent = 'Current cooldown/balances are awaiting a verified position refresh; unavailable does not mean zero.';
+    } else {
+      const pending = Number(snapshot.pending_unstake_vvv);
+      const heading = document.createElement('p');
+      const claimableAt = snapshot.claimable_at;
+      const validDate = claimableAt && Number.isFinite(Date.parse(claimableAt));
+      const date = validDate ? claimableAt.replace('T', ' ').replace('Z', ' UTC') : 'date unavailable';
+      heading.textContent = pending > 0
+        ? `${snapshot.cooldown_state === 'claimable' ? 'Cooldown ended — unclaimed' : 'Cooling down'}: ${format(pending)} VVV · Claimable from ${date}`
+        : 'No pending unstake at this snapshot.';
+      position.appendChild(heading);
+      const grid = document.createElement('div'); grid.className = 'position-grid';
+      [['Pending unstake (VVV)', pending], ['Liquid wallet VVV', snapshot.liquid_vvv], ['Active stake (sVVV)', snapshot.staked_svvv]]
+        .forEach(([label, value]) => {
+          const card = document.createElement('div');
+          const title = document.createElement('small'); title.textContent = label;
+          const number = document.createElement('strong'); number.textContent = format(value);
+          card.append(title, number); grid.appendChild(card);
+        });
+      position.appendChild(grid);
+      const note = document.createElement('p');
+      note.textContent = `Position verified at ${snapshot.as_of}, block ${format(snapshot.block)}. Cooldown expiry permits a claim; it is not proof of a claim, transfer or sale.`;
+      position.appendChild(note);
+    }
+    const rows = wallet.initiations || [];
+    if (rows.length) {
+      const table = document.createElement('table');
+      table.createCaption().textContent = `Verified cooldown initiations in the ranking window (${data.ranking_days} days)`;
+      const head = table.createTHead().insertRow();
+      ['Initiated (UTC)', 'VVV'].forEach(label => { const th = document.createElement('th'); th.textContent = label; th.scope = 'col'; head.appendChild(th); });
+      const body = table.createTBody();
+      rows.slice(-10).reverse().forEach(item => {
+        const row = body.insertRow();
+        if (/^0x[0-9a-f]{64}$/i.test(item.tx)) row.insertCell().appendChild(explorer('tx', item.tx, item.at.replace('T', ' ').replace('Z', '')));
+        else row.insertCell().textContent = item.at;
+        row.insertCell().textContent = format(item.amount);
+      });
+      initiations.appendChild(table);
+    }
+  }
+
+  function select(wallet, force = false) {
+    if (!force && selected === wallet.address) return;
     selected = wallet.address;
     strip.querySelectorAll('button').forEach(button => {
       const active = button.dataset.address === selected;
@@ -115,6 +192,7 @@
       ` · ${format(wallet.initiated_amount)} VVV initiated in the last ${data.ranking_days} days · Updated ${data.as_of}${stale ? ' (refresh overdue)' : ''}` +
       (data.ranking_days !== targetRankingDays ? ` · ${targetRankingDays}-day ranking is awaiting its first refresh` : '')));
     history.replaceChildren();
+    showPosition(wallet);
     showContext(wallet);
     if (chart) { chart.destroy(); chart = null; }
     canvas.hidden = true;
@@ -180,7 +258,8 @@
     showHistory(wallet);
   }
 
-  try {
+  async function refresh() {
+   try {
     const response = await fetch('data/top_unstakers.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
@@ -192,6 +271,7 @@
     rankingDaysLabel.textContent = data.ranking_days;
     strip.setAttribute('aria-label', `Largest unstakers in the last ${data.ranking_days} days`);
     const wallets = (data.wallets || []).filter(wallet => addressPattern.test(wallet.address)).slice(0, 7);
+    strip.replaceChildren();
     if (!wallets.length) {
       status.textContent = `No unstake initiations recorded in the rolling last ${data.ranking_days} days. Updated ${data.as_of}.` +
         (data.ranking_days !== targetRankingDays ? ` The ${targetRankingDays}-day ranking is awaiting its first refresh.` : '');
@@ -209,14 +289,27 @@
       const amount = document.createElement('small');
       amount.textContent = `${format(wallet.initiated_amount)} VVV`;
       button.appendChild(amount);
+      const snapshot = wallet.staking_position;
+      const state = document.createElement('small');
+      state.textContent = snapshot?.status === 'verified'
+        ? Number(snapshot.pending_unstake_vvv) > 0
+          ? `${snapshot.cooldown_state === 'claimable' ? 'Claimable' : 'Cooling'}: ${format(snapshot.pending_unstake_vvv)}`
+          : 'No pending cooldown' : 'Position awaiting refresh';
+      button.appendChild(state);
       button.addEventListener('click', () => select(wallet));
       button.addEventListener('mouseenter', () => select(wallet));
       button.addEventListener('focus', () => select(wallet));
       strip.appendChild(button);
     });
-    select(wallets[0]);
+    const active = wallets.filter(wallet => wallet.staking_position?.status === 'verified' &&
+      Number(wallet.staking_position.pending_unstake_vvv) > 0)
+      .sort((a, b) => b.staking_position.pending_unstake_vvv - a.staking_position.pending_unstake_vvv);
+    select(wallets.find(wallet => wallet.address === selected) || active[0] || wallets[0], true);
   } catch (error) {
     status.textContent = 'Wallet activity is temporarily unavailable. The next scheduled refresh will retry.';
     console.error('Largest unstakers activity:', error);
+   }
   }
+  await refresh();
+  if (typeof window !== 'undefined') window.setInterval(refresh, 5 * 60000);
 })();

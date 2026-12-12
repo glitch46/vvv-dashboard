@@ -240,16 +240,15 @@ def build_day_assigner(first_day, end_day):
     boundary blocks keeps attribution exact regardless of block-time drift."""
     resolved = []
     lo = 1
-    for offset in range((end_day - first_day).days + 2):
+    for offset in range((end_day - first_day).days + 1):
         day = first_day + datetime.timedelta(days=offset)
-        target_ts = int(datetime.datetime(day.year, day.month, day.day).timestamp())
-        try:
-            b = block_at_timestamp(target_ts, lo)
-            lo = b + 1
-            resolved.append((day.isoformat(), b))
-        except Exception:
-            pass
-    if len(resolved) < 2:
+        target_ts = int(datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc).timestamp())
+        # Do not skip failed boundaries or query tomorrow beyond the chain head:
+        # either would misattribute real initiations to a different UTC day.
+        b = block_at_timestamp(target_ts, lo)
+        lo = b + 1
+        resolved.append((day.isoformat(), b))
+    if not resolved:
         raise RuntimeError('Could not resolve UTC day boundaries for attribution')
 
     def assign(block):
@@ -315,7 +314,7 @@ end_day = datetime.datetime.utcfromtimestamp(latest_ts).date()
 # Incremental: only fetch logs since the last data day (plus a small overlap),
 # but always re-fetch a rolling window of the last few days so any day that
 # previously got recorded as 0 (e.g. a short fetch window) is reconciled.
-reconcile_days = int(os.environ.get('VVV_RECONCILE_DAYS', '5'))
+reconcile_days = int(os.environ.get('VVV_RECONCILE_DAYS', '7'))
 if last_data_day is not None:
     start_day = min(last_data_day - datetime.timedelta(days=2),
                     end_day - datetime.timedelta(days=reconcile_days))
@@ -369,10 +368,14 @@ print(f"Fetched {len(unstake_events)} UnstakeInitiated and {len(stake_events)} S
 initiated_by_day = defaultdict(lambda: {'amount': 0.0, 'users': set()})
 staked_by_day = defaultdict(lambda: {'amount': 0.0, 'users': set()})
 for ev in unstake_events:
+    if ev['day'] < start_day.isoformat():
+        continue  # The lookback buffer may contain only part of an older day.
     rec = initiated_by_day[ev['day']]
     rec['amount'] += ev['amount']
     rec['users'].add(ev['user'])
 for ev in stake_events:
+    if ev['day'] < start_day.isoformat():
+        continue
     rec = staked_by_day[ev['day']]
     rec['amount'] += ev['amount']
     rec['users'].add(ev['user'])
@@ -468,7 +471,7 @@ if stake_fetch_empty and any(float((existing_days.get(d) or {}).get('staked_amou
 for day in all_days:
     key = day.isoformat()
     prev = existing_days.get(key, {})
-    covered = day >= fetched_from_day
+    covered = day >= max(start_day, fetched_from_day)
     if key in initiated_by_day:
         initiated_amount[key] = initiated_by_day[key]['amount']
         initiated_users[key] = len(initiated_by_day[key]['users'])
@@ -585,6 +588,10 @@ with open('data/summary.json', 'w', encoding='utf-8') as f:
     f.write(json.dumps(summary, indent=2, default=str))
 with open('data/supply.json', 'w', encoding='utf-8') as f:
     f.write(json.dumps([supply_summary], indent=2, default=str))
+with open('data/refresh_status.json', 'w', encoding='utf-8') as f:
+    json.dump({'as_of': datetime.datetime.fromtimestamp(latest_ts, datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
+               'block': latest_num, 'last_data_day': end_day.isoformat(),
+               'queue_method': 'rolling_7d_initiations', 'forecast_method': 'initiation_utc_day_plus_7'}, f, indent=2)
 
 # Wallet ranking/history is published independently by unstaker_activity.py.
 # A partial incremental stake fetch cannot represent a full ranking window.

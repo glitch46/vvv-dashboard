@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "addresses": {
+    "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa": {
+      "label": "Wintermute 4",
+      "category": "Market maker",
+      "confidence": "Public explorer label; not proof of recipient ownership",
+      "source": "https://etherscan.io/address/0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
+      "source_chain": "Ethereum; same EOA address observed sending VVV on Base",
+      "checked_on": "2026-12-12"
+    }
+  }
+}
