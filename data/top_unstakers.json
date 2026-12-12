@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-12T19:27:42Z",
+  "as_of": "2026-12-12T20:07:32Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -139,11 +139,21 @@
           "amount": 552780.97181767
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
+      "funding_sources": [
+        {
+          "address": "0x166d2025bde6abc7b52a041cbf2503ff4346eab4",
+          "received_vvv": 500001.0,
+          "transactions": 2,
+          "first_at": "2026-01-23T23:42:29Z",
+          "last_at": "2026-01-26T21:22:29Z",
+          "sample_tx": "0x717f67efe0a7792f77494a5e93fb85df28d3f0048f33699facaf12c847ae615e"
+        }
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
         "liquid_vvv": 0.0,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 0.0,
@@ -159,17 +169,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 322.8,
-      "funding_sources": [
-        {
-          "address": "0x166d2025bde6abc7b52a041cbf2503ff4346eab4",
-          "received_vvv": 500001.0,
-          "transactions": 2,
-          "first_at": "2026-01-23T23:42:29Z",
-          "last_at": "2026-01-26T21:22:29Z",
-          "sample_tx": "0x717f67efe0a7792f77494a5e93fb85df28d3f0048f33699facaf12c847ae615e"
-        }
-      ]
+      "observed_days": 322.9
     },
     {
       "address": "0x4c6452f18d5967f1f7e9884bc5cdfc60452e015a",
@@ -351,27 +351,6 @@
           "action": "Unstake initiated"
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 519.32248093,
-        "staked_svvv": 0.0,
-        "pending_unstake_vvv": 303309.92654307,
-        "claimable_at": "2026-12-17T06:10:09Z",
-        "cooldown_state": "cooling_down"
-      },
-      "initiations": [
-        {
-          "at": "2026-12-10T06:10:09Z",
-          "tx": "0x23a097f47e18600247aaa2131fe9d23606a32229379bc2cb1464b20f94377a54",
-          "amount": 303309.92654307,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 206.6,
       "funding_sources": [
         {
           "address": "0xf8191d98ae98d2f7abdfb63a9b0b812b93c873aa",
@@ -413,7 +392,28 @@
           "last_at": "2026-05-20T05:13:55Z",
           "sample_tx": "0xc4b6323fdac34019158df6af7eb911cd9d845cd84405f4b7471177a2c3063b61"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 519.32248093,
+        "staked_svvv": 0.0,
+        "pending_unstake_vvv": 303309.92654307,
+        "claimable_at": "2026-12-17T06:10:09Z",
+        "cooldown_state": "cooling_down"
+      },
+      "initiations": [
+        {
+          "at": "2026-12-10T06:10:09Z",
+          "tx": "0x23a097f47e18600247aaa2131fe9d23606a32229379bc2cb1464b20f94377a54",
+          "amount": 303309.92654307,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 206.6
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -608,27 +608,6 @@
           "amount": 201057.71661565
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 0.0,
-        "staked_svvv": 0.0,
-        "pending_unstake_vvv": 0.0,
-        "claimable_at": null,
-        "cooldown_state": "no_pending_unstake"
-      },
-      "initiations": [
-        {
-          "at": "2026-11-22T20:26:17Z",
-          "tx": "0xc305501b5f69bd291547629e8776d64a201370e7f6dc4c83f772c52fb6e67ce1",
-          "amount": 199999.99872893,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 571.7,
       "funding_sources": [
         {
           "address": "0x6dc1c4438318345d5cf5c8018f41c40ed233eab3",
@@ -670,7 +649,28 @@
           "last_at": "2025-10-27T15:46:07Z",
           "sample_tx": "0x56396c7218085c47777b18a416919175e66a398966750515f34ac7598ba7534e"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 0.0,
+        "staked_svvv": 0.0,
+        "pending_unstake_vvv": 0.0,
+        "claimable_at": null,
+        "cooldown_state": "no_pending_unstake"
+      },
+      "initiations": [
+        {
+          "at": "2026-11-22T20:26:17Z",
+          "tx": "0xc305501b5f69bd291547629e8776d64a201370e7f6dc4c83f772c52fb6e67ce1",
+          "amount": 199999.99872893,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 571.7
     },
     {
       "address": "0x5ece3095b6b9fcd6e4566dfd440be4f7609baded",
@@ -847,27 +847,6 @@
           "action": "Unstake initiated"
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 1510.71322743,
-        "staked_svvv": 70273.45246058,
-        "pending_unstake_vvv": 65000.0,
-        "claimable_at": "2026-12-18T20:00:27Z",
-        "cooldown_state": "cooling_down"
-      },
-      "initiations": [
-        {
-          "at": "2026-12-11T20:00:27Z",
-          "tx": "0x45e152a5a5945740db07aefa0b43697301d32f154920fb31eebc2cc5cc92e5a5",
-          "amount": 65000.0,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 679.9,
       "funding_sources": [
         {
           "address": "0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce",
@@ -909,7 +888,28 @@
           "last_at": "2025-01-31T22:52:33Z",
           "sample_tx": "0xd3ef6bc47304cb5d7a049e52056d5ab499a3a8760ddf2ab0094773e6b7bfdc7c"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 1510.71322743,
+        "staked_svvv": 70273.45246058,
+        "pending_unstake_vvv": 65000.0,
+        "claimable_at": "2026-12-18T20:00:27Z",
+        "cooldown_state": "cooling_down"
+      },
+      "initiations": [
+        {
+          "at": "2026-12-11T20:00:27Z",
+          "tx": "0x45e152a5a5945740db07aefa0b43697301d32f154920fb31eebc2cc5cc92e5a5",
+          "amount": 65000.0,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 679.9
     },
     {
       "address": "0x35e456334f461f194f70c71cec942e37cb80aee2",
@@ -1076,27 +1076,6 @@
           "action": "Unstake initiated"
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 2600.95811999,
-        "staked_svvv": 0.0,
-        "pending_unstake_vvv": 40000.0,
-        "claimable_at": "2026-12-17T13:30:21Z",
-        "cooldown_state": "cooling_down"
-      },
-      "initiations": [
-        {
-          "at": "2026-12-10T13:30:21Z",
-          "tx": "0x3b7266380f38815fd116042ebe4c00daeed65c09bff12350cfbae8c01161a5cd",
-          "amount": 40000.0,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 326.3,
       "funding_sources": [
         {
           "address": "0x782d7c494d5ddc20c246a82ac8fe277e2728d002",
@@ -1122,7 +1101,28 @@
           "last_at": "2026-04-27T14:33:09Z",
           "sample_tx": "0xf772fba096b72f26185dd215bd698966ecc67cfe2cbcaa2f338c2c26a7733848"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 2600.95811999,
+        "staked_svvv": 0.0,
+        "pending_unstake_vvv": 40000.0,
+        "claimable_at": "2026-12-17T13:30:21Z",
+        "cooldown_state": "cooling_down"
+      },
+      "initiations": [
+        {
+          "at": "2026-12-10T13:30:21Z",
+          "tx": "0x3b7266380f38815fd116042ebe4c00daeed65c09bff12350cfbae8c01161a5cd",
+          "amount": 40000.0,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 326.3
     },
     {
       "address": "0x3a8a1f045cd4f7246c6b3a78861269cc6065433a",
@@ -1321,27 +1321,6 @@
           "action": "Unstake initiated"
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 48.40617021,
-        "staked_svvv": 0.0,
-        "pending_unstake_vvv": 27745.94696068,
-        "claimable_at": "2026-12-17T17:05:15Z",
-        "cooldown_state": "cooling_down"
-      },
-      "initiations": [
-        {
-          "at": "2026-12-10T17:05:15Z",
-          "tx": "0xc8e23e4c3f44b3139cd7327fd00f1a6fde10cf87b96b2a72d2cc3267bbfdc8e6",
-          "amount": 27745.94696068,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 683.9,
       "funding_sources": [
         {
           "address": "0xe5491f82124b237810fa7a293f2de85b0f63578c",
@@ -1383,7 +1362,28 @@
           "last_at": "2025-01-27T22:20:29Z",
           "sample_tx": "0x8634f5ad30b387b8fd3334afc3f7b2fa4caeb0964635894ed3569f29ee0a863e"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 48.40617021,
+        "staked_svvv": 0.0,
+        "pending_unstake_vvv": 27745.94696068,
+        "claimable_at": "2026-12-17T17:05:15Z",
+        "cooldown_state": "cooling_down"
+      },
+      "initiations": [
+        {
+          "at": "2026-12-10T17:05:15Z",
+          "tx": "0xc8e23e4c3f44b3139cd7327fd00f1a6fde10cf87b96b2a72d2cc3267bbfdc8e6",
+          "amount": 27745.94696068,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 683.9
     },
     {
       "address": "0x259cce222978ca749ebfb2cc9cb9ba06edd449b9",
@@ -1536,27 +1536,6 @@
           "amount": 2000.87197148
         }
       ],
-      "history_as_of": "2026-12-12T19:27:42Z",
-      "staking_position": {
-        "status": "verified",
-        "as_of": "2026-12-12T19:27:42Z",
-        "block": 69566432,
-        "liquid_vvv": 0.0,
-        "staked_svvv": 24999.99543316,
-        "pending_unstake_vvv": 0.0,
-        "claimable_at": null,
-        "cooldown_state": "no_pending_unstake"
-      },
-      "initiations": [
-        {
-          "at": "2026-12-03T05:23:09Z",
-          "tx": "0xb763b8429b470de66d61eb19723a65a61b614ffff3548890e6c9c9ac158d9ef3",
-          "amount": 25000.00473597,
-          "action": "Unstake initiated"
-        }
-      ],
-      "history_source": "alchemy+rpc-receipts",
-      "observed_days": 177.9,
       "funding_sources": [
         {
           "address": "0x6dcbce46a8b494c885d0e7b6817d2b519df64467",
@@ -1598,7 +1577,28 @@
           "last_at": "2026-06-18T03:52:45Z",
           "sample_tx": "0xf7bfa0692430130b7ba6e3cd801dcf42eb2f873d7be0626d1c3b6ca99b707c94"
         }
-      ]
+      ],
+      "history_as_of": "2026-12-12T20:07:32Z",
+      "staking_position": {
+        "status": "verified",
+        "as_of": "2026-12-12T20:07:32Z",
+        "block": 69578383,
+        "liquid_vvv": 0.0,
+        "staked_svvv": 24999.99543316,
+        "pending_unstake_vvv": 0.0,
+        "claimable_at": null,
+        "cooldown_state": "no_pending_unstake"
+      },
+      "initiations": [
+        {
+          "at": "2026-12-03T05:23:09Z",
+          "tx": "0xb763b8429b470de66d61eb19723a65a61b614ffff3548890e6c9c9ac158d9ef3",
+          "amount": 25000.00473597,
+          "action": "Unstake initiated"
+        }
+      ],
+      "history_source": "alchemy+rpc-receipts",
+      "observed_days": 177.9
     }
   ]
 }
