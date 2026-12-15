@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "as_of": "2026-12-15T04:08:16Z",
+  "as_of": "2026-12-15T08:09:22Z",
   "ranking_days": 30,
   "history_days": null,
   "history_scope": "all",
@@ -149,11 +149,11 @@
           "sample_tx": "0x717f67efe0a7792f77494a5e93fb85df28d3f0048f33699facaf12c847ae615e"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 0.0,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 0.0,
@@ -169,7 +169,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 325.2
+      "observed_days": 325.4
     },
     {
       "address": "0x4c6452f18d5967f1f7e9884bc5cdfc60452e015a",
@@ -393,11 +393,11 @@
           "sample_tx": "0xc4b6323fdac34019158df6af7eb911cd9d845cd84405f4b7471177a2c3063b61"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 519.32248093,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 303309.92654307,
@@ -413,7 +413,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 209.0
+      "observed_days": 209.1
     },
     {
       "address": "0x331c9a4dd35feb0147e985ae7d378aaed141c427",
@@ -650,11 +650,11 @@
           "sample_tx": "0x56396c7218085c47777b18a416919175e66a398966750515f34ac7598ba7534e"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 0.0,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 0.0,
@@ -670,7 +670,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 574.1
+      "observed_days": 574.2
     },
     {
       "address": "0x5ece3095b6b9fcd6e4566dfd440be4f7609baded",
@@ -889,11 +889,11 @@
           "sample_tx": "0xd3ef6bc47304cb5d7a049e52056d5ab499a3a8760ddf2ab0094773e6b7bfdc7c"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 1510.71322743,
         "staked_svvv": 70273.45246058,
         "pending_unstake_vvv": 65000.0,
@@ -909,7 +909,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 682.2
+      "observed_days": 682.4
     },
     {
       "address": "0x35e456334f461f194f70c71cec942e37cb80aee2",
@@ -1102,11 +1102,11 @@
           "sample_tx": "0xf772fba096b72f26185dd215bd698966ecc67cfe2cbcaa2f338c2c26a7733848"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 2600.95811999,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 40000.0,
@@ -1122,7 +1122,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 328.6
+      "observed_days": 328.8
     },
     {
       "address": "0x3a8a1f045cd4f7246c6b3a78861269cc6065433a",
@@ -1363,11 +1363,11 @@
           "sample_tx": "0x8634f5ad30b387b8fd3334afc3f7b2fa4caeb0964635894ed3569f29ee0a863e"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 48.40617021,
         "staked_svvv": 0.0,
         "pending_unstake_vvv": 27745.94696068,
@@ -1383,7 +1383,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 686.3
+      "observed_days": 686.4
     },
     {
       "address": "0x259cce222978ca749ebfb2cc9cb9ba06edd449b9",
@@ -1578,11 +1578,11 @@
           "sample_tx": "0xf7bfa0692430130b7ba6e3cd801dcf42eb2f873d7be0626d1c3b6ca99b707c94"
         }
       ],
-      "history_as_of": "2026-12-15T04:08:16Z",
+      "history_as_of": "2026-12-15T08:09:22Z",
       "staking_position": {
         "status": "verified",
-        "as_of": "2026-12-15T04:08:16Z",
-        "block": 70586605,
+        "as_of": "2026-12-15T08:09:22Z",
+        "block": 70658933,
         "liquid_vvv": 0.0,
         "staked_svvv": 24999.99543316,
         "pending_unstake_vvv": 0.0,
@@ -1598,7 +1598,7 @@
         }
       ],
       "history_source": "alchemy+rpc-receipts",
-      "observed_days": 180.2
+      "observed_days": 180.4
     }
   ]
 }
