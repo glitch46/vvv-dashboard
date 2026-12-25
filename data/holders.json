@@ -1,51 +1,50 @@
 {
-  "as_of": "2026-12-25 16:21 UTC",
-  "latest_block": 75126577,
+  "as_of": "2026-12-25 20:21 UTC",
+  "latest_block": 75198559,
   "backfill_complete": true,
-  "circulating_total": 16811414.24,
+  "circulating_total": 16812854.36,
   "categories": {
-    "lp": 279240.34,
-    "contract": 2272067.44,
-    "user": 14260106.46,
-    "locked": 31417721.58,
-    "excluded": 53704840.66
+    "lp": 327695.3,
+    "contract": 2218849.49,
+    "user": 14266309.57,
+    "locked": 31417770.29,
+    "excluded": 53703351.85
   },
   "lp_pools": {
-    "Aerodrome VVV/WETH": 117460.38,
-    "Aerodrome VVV/WETH v3": 106031.78,
-    "Uniswap V3 VVV/USDC": 17215.04,
-    "Aerodrome VVV/USDC": 15370.19,
-    "Uniswap V3 VVV/WETH": 9644.43,
-    "Aerodrome VVV/WETH v5": 9429.27,
-    "Aerodrome VVV/WETH v2": 1907.36,
-    "Aerodrome VVV/WETH v4": 1257.55,
-    "Uniswap V3 VVV/WETH alt": 583.59,
-    "Aerodrome VVV/WETH v6": 335.85,
-    "Uniswap V3 VVV/USDC alt": 4.8,
-    "Hydrex VVV/USDC": 0.07,
+    "Aerodrome VVV/WETH v3": 154583.94,
+    "Aerodrome VVV/WETH": 117091.87,
+    "Uniswap V3 VVV/USDC": 17575.97,
+    "Aerodrome VVV/USDC": 16167.54,
+    "Aerodrome VVV/WETH v5": 9537.3,
+    "Uniswap V3 VVV/WETH": 8753.65,
+    "Aerodrome VVV/WETH v2": 1795.19,
+    "Aerodrome VVV/WETH v4": 1254.24,
+    "Uniswap V3 VVV/WETH alt": 601.09,
+    "Aerodrome VVV/WETH v6": 329.61,
+    "Uniswap V3 VVV/USDC alt": 4.81,
+    "Hydrex VVV/USDC": 0.06,
     "PancakeSwap VVV/cbBTC": 0.02
   },
   "exchanges": {
-    "Gate.io": 44352.14
+    "Gate.io": 44451.29
   },
   "contracts": {
     "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb": 666280.99,
     "0xe261b366f231b12fcb58d6bbd71e57faee82431d": 248876.13,
-    "0xbb345d35450bf9ee76f3d2ce214e8e7ac5e1071d": 176272.91,
-    "0x8fc836d9650a9839e8e5c4edc22912378779ad03": 75993.25,
+    "0xbb345d35450bf9ee76f3d2ce214e8e7ac5e1071d": 176301.97,
+    "0x8fc836d9650a9839e8e5c4edc22912378779ad03": 76026.69,
     "0x3dc7bef7868a2d7accd56f919a8b126d41f3e0bb": 69263.98,
     "0x878a0a3c656a8029b000f47d8d94fad9edcc3508": 58345.58,
     "0x17a30350771d02409046a683b18fe1c13ccfc4a8": 53653.84,
     "0x5ece3095b6b9fcd6e4566dfd440be4f7609baded": 51957.46,
-    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db": 48562.36,
+    "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db": 48433.95,
     "0xcd7e8635e1f19b23584d01f16b4056576e79e93f": 45117.86,
-    "Gate.io": 44352.14,
+    "Gate.io": 44451.29,
     "0x0792b96ab761071a9ff00913a41f2a599040e2ba": 40845.09,
-    "0xcfc7dc24e9d302976f0b1efb90a4d9b22b54b2a5": 38059.56,
-    "0x96d5f4ceb694a5ef4ae6f27fd9a384762cd0f2ab": 35636.42,
+    "0xcfc7dc24e9d302976f0b1efb90a4d9b22b54b2a5": 38153.87,
     "0xfb5cf1164e6efcffdaed4d953677af9c5d049458": 34299.29,
     "0xcd63612a52219d6af511160ee6eee9e8b27611a0": 31667.58,
-    "0xc67489dbd11f4d980db4313890dcfe4ca3f3ea27": 24087.49,
+    "0x96d5f4ceb694a5ef4ae6f27fd9a384762cd0f2ab": 21627.42,
     "0xd90f97ab69da720252f170941e7bf4ab451b34ef": 20413.1,
     "0x8a17c37ae3bac3fcd9f2f5303f7330fdccf5862b": 19067.78,
     "0xfbb7fffedfdc1c87c27ade96e72e7d7ab7ff3c3e": 18079.95,
@@ -56,43 +55,44 @@
     "0x54a7a885367799310900830331af8220fad730fb": 13665.4,
     "0x976644c7ed9784e5758bb6584dbe3b91420e3463": 12702.06,
     "0x915c07c3ca126646c3002da6ce97c5ba9d7f7355": 12576.16,
+    "0x35fb3b67c57849bf57eb24b061eef0b5e560dc57": 11795.62,
     "0xc228f155a72f4c8d6bbcc95a61815fc6578db110": 11793.59,
-    "0x35fb3b67c57849bf57eb24b061eef0b5e560dc57": 11706.56,
     "0x865338c177caaf9114758259320572a4d8aef0b1": 11483.13,
     "0x47f626ee4d5c2ac74f715703aa37cf604c5834a4": 10467.34,
     "0x5d64d14d2cf4fe5fe4e65b1c7e3d11e18d493091": 10351.83,
-    "0x61040e143a77f165ba44543af4a079f2c809d14b": 9992.5,
     "0x2906bb18ba0c9d828c1fe1d46182a6a8c7b98fe5": 9105.13,
     "0x29cfdbd641e467bf4c592442e8f4fba791d499b1": 7559.28,
     "0x94977e407466708a8b23a56903012645ac2dad03": 6912.11,
-    "0x498581ff718922c3f8e6a244956af099b2652b2b": 6628.68,
-    "0xadeb09e63d41a28181fc170468bfc5fb8f1e8b4e": 6297.59,
-    "0x8b12ca0e3f55da41b11be7381d673efb96e61a8e": 5822.26,
-    "0x507f9cd4baaecc5c84f87e589c230171798c9c66": 5730.83
+    "0x498581ff718922c3f8e6a244956af099b2652b2b": 6706.62,
+    "0xadeb09e63d41a28181fc170468bfc5fb8f1e8b4e": 6276.09,
+    "0x8b12ca0e3f55da41b11be7381d673efb96e61a8e": 6134.45,
+    "0x51c72848c68a965f66fa7a88855f9f7784502a7f": 6081.07,
+    "0x507f9cd4baaecc5c84f87e589c230171798c9c66": 5730.83,
+    "0x0962f833f91b3c72d160cccd97632c11ee7c781f": 5697.25
   },
   "user_hold_bands": {
-    "<24h": 197261.01,
-    "1-7d": 1941108.08,
-    "7-30d": 4050705.93,
-    "30-90d": 3385787.27,
-    "90-180d": 855417.0,
-    "180-365d": 3190375.45,
-    ">365d": 635819.14
+    "<24h": 218294.66,
+    "1-7d": 1912796.77,
+    "7-30d": 3956128.27,
+    "30-90d": 3493818.75,
+    "90-180d": 855632.56,
+    "180-365d": 3190180.92,
+    ">365d": 635823.65
   },
-  "avg_hold_days": 94.4,
-  "user_holder_count": 15723,
+  "avg_hold_days": 94.3,
+  "user_holder_count": 15725,
   "top_users": [
     {
       "address": "0x0810a411a9c4f4c9dd0cb5d95dfb9aa95a02f043",
       "balance": 1745143.4
     },
     {
-      "address": "0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
-      "balance": 946033.11
-    },
-    {
       "address": "0xd201266154f0f69c93fbfed1a5945e0dc7043da0",
       "balance": 938745.32
+    },
+    {
+      "address": "0xee5b5b923ffce93a870b3104b7ca09c3db80047a",
+      "balance": 934665.64
     },
     {
       "address": "0x419eedf956b684521a463252e9a90ba915615eab",
@@ -108,7 +108,7 @@
     },
     {
       "address": "0x44a3e0f35fe1f2fbaa4310873a8a8125babec61b",
-      "balance": 276444.15
+      "balance": 276615.59
     },
     {
       "address": "0x24b12457d3a68eca9daca48f0628276592bebcdd",
@@ -204,7 +204,7 @@
     },
     {
       "address": "0xc7645faebac60f2025a4d927b52590ef28d251b3",
-      "balance": 111548.36
+      "balance": 111459.38
     },
     {
       "address": "0xb621bb528553088b9a84abfe01f8a0a7dc654d7f",
@@ -264,7 +264,7 @@
     },
     {
       "address": "0x0fa6f285456c61942881e4185c0028f5e3293ef5",
-      "balance": 60270.63
+      "balance": 61287.22
     },
     {
       "address": "0x6aa4171275bdb213dc5e8bc10f701a024f411765",
