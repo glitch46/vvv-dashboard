@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-31T12:06:16Z",
-  "block": 77642006,
+  "as_of": "2026-12-31T16:04:40Z",
+  "block": 77713526,
   "last_data_day": "2026-12-31",
   "queue_method": "rolling_7d_initiations",
   "forecast_method": "initiation_utc_day_plus_7"
